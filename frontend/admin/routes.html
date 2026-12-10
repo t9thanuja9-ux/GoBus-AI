@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Bus AI </title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/nav.css">
+    <link rel="stylesheet" href="styles/routes.css">
+    <script src="routes.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Go <span>Bus AI</span></h2>
+            <ul>
+                <li><a href="admin.html">Dashboard</a></li>
+                <li><a href="buses.html">Buses</a></li>
+                <li><a class="active" href="routes.html">Routes</a></li>
+                <li><a href="bookings.html">Bookings</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="admin-container">
+
+        <h1>Route Management</h1>
+        <p>Add, edit, and manage your bus routes.</p>
+
+        <section class="bus-admin-form">
+            <h2 id="formTitle">Add New Route</h2>
+
+            <form id="routeForm">
+                <input type="hidden" id="editIndex" value="-1">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label for="routeId">Route ID</label>
+                        <input type="text" id="routeId" placeholder="R001" required>
+                    </div>
+
+                    <div>
+                        <label for="startPoint">Starting Point</label>
+                        <input type="text" id="startPoint" placeholder="Colombo" required>
+                    </div>
+
+                    <div>
+                        <label for="destination">Destination</label>
+                        <input type="text" id="destination" placeholder="Kandy" required>
+                    </div>
+
+                    <div>
+                        <label for="distance">Distance (KM)</label>
+                        <input type="number" id="distance" min="1" required>
+                    </div>
+
+                    <div>
+                        <label for="duration">Estimated Duration</label>
+                        <input type="text" id="duration" placeholder="3 hours 30 minutes" required>
+                    </div>
+
+                    <div>
+                        <label for="fare">Ticket Fare (Rs.)</label>
+                        <input type="number" id="fare" min="0" required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="saveRouteBtn">Add Route</button>
+                    <button type="button" id="cancelEdit" class="cancel-btn">
+                    Cancel
+                </button>
+                </div>
+            </form>
+
+            <p id="routeMessage"></p>
+        </section>
+
+        <section class="bus-list-section">
+            <h2>Available Routes</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Route ID</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Distance</th>
+                            <th>Duration</th>
+                            <th>Fare</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="routeTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/route-management.js"></script>
+</body>
+
+</html>

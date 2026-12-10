@@ -1,0 +1,337 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #101827;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.hero {
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(120deg, #14243a, #07516b);
+    animation: fadeIn 1s ease;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #d0e2ed;
+    margin-bottom: 30px;
+    font-size: 17px;
+}
+
+.btn {
+    display: inline-block;
+    background: #00bfe8;
+    color: #071522;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #ffffff;
+    transform: translateY(-3px);
+}
+
+.container {
+    width: 86%;
+    max-width: 1100px;
+    margin: 50px auto;
+}
+
+.page-content {
+    min-height: 55vh;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 30px;
+    color: #00d4ff;
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #1b2b40;
+    padding: 28px;
+    border-radius: 10px;
+    flex: 1 1 250px;
+    max-width: 350px;
+    border: 1px solid #30445d;
+    transition: 0.3s;
+    animation: fadeIn 0.8s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #00d4ff;
+    box-shadow: 0 8px 25px rgba(0, 212, 255, 0.12);
+}
+
+.card h3 {
+    color: #00d4ff;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #cbd5e1;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.card .btn {
+    margin-top: 10px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1b2b40;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 17px;
+    text-align: center;
+    border-bottom: 1px solid #35465a;
+}
+
+th {
+    background: #087b9c;
+    color: white;
+}
+
+tr:hover {
+    background: #263c55;
+}
+
+.booking-form {
+    max-width: 550px;
+    margin: auto;
+    background: #1b2b40;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #30445d;
+    animation: fadeIn 0.8s ease;
+}
+
+.booking-form label {
+    display: block;
+    margin: 15px 0 8px;
+    color: #dbeafe;
+}
+
+.booking-form input,
+.booking-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #40546b;
+    border-radius: 5px;
+    background: #101827;
+    color: white;
+    outline: none;
+}
+
+.booking-form input:focus,
+.booking-form select:focus {
+    border-color: #00d4ff;
+}
+
+.booking-form button {
+    width: 100%;
+    margin-top: 25px;
+    font-size: 15px;
+}
+
+#dticket {
+    background: #00e6a0;
+    color: #071522;
+    visibility: hidden;
+}
+
+#bookingMessage {
+    margin-top: 15px;
+    color: #00e6a0;
+    text-align: center;
+}
+
+.contact-card {
+    max-width: 550px;
+    margin: auto;
+    padding: 35px;
+    background: #1b2b40;
+    border-radius: 10px;
+    border: 1px solid #30445d;
+    text-align: center;
+    animation: fadeIn 0.8s ease;
+}
+
+.contact-card h2 {
+    color: #00d4ff;
+    margin-bottom: 20px;
+}
+
+.contact-card p {
+    color: #cbd5e1;
+    margin: 15px 0;
+}
+
+footer {
+    background: #172438;
+    color: #9caec2;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+    }
+    .navbar ul {
+        justify-content: center;
+        gap: 15px;
+    }
+    .hero h1 {
+        font-size: 30px;
+    }
+    .container {
+        width: 92%;
+    }
+    .booking-form {
+        padding: 20px;
+    }
+    .booking-form {
+        max-width: 600px;
+        margin: 30px auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .booking-form label {
+        font-weight: 600;
+        color: #263238;
+        margin-top: 8px;
+    }
+    .booking-form input,
+    .booking-form select {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #d5dce5;
+        border-radius: 8px;
+        font-size: 15px;
+        box-sizing: border-box;
+        outline: none;
+        transition: 0.3s;
+    }
+    .booking-form input:focus,
+    .booking-form select:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+    }
+    .booking-form input[readonly] {
+        background: #f1f5f9;
+        color: #475569;
+        cursor: not-allowed;
+    }
+    .booking-form .btn {
+        margin-top: 20px;
+        padding: 14px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .booking-form .btn:hover {
+        background: #0056b3;
+        transform: translateY(-2px);
+    }
+}
+
+/* Route Search Section */
+
+.route-search {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: #1b2d46;
+    border-radius: 10px;
+}
+
+.route-search h3 {
+    color: #00c8e8;
+    margin-bottom: 15px;
+}
+
+.route-search input {
+    padding: 12px;
+    margin: 5px;
+    border: 1px solid #34465e;
+    border-radius: 6px;
+    background: #0f1b2d;
+    color: white;
+    outline: none;
+}
+
+.route-search button {
+    padding: 12px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 6px;
+    background: #08b9d5;
+    color: #061525;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.route-search button:hover {
+    background: #00d5f5;
+}

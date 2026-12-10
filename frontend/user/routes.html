@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Go Bus AI - Routes</title>
+
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/nav.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <h2 class="logo">Go <span>Bus AI</span></h2>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="buses.html">Buses</a></li>
+            <li><a class="active" href="routes.html">Routes</a></li>
+            <li><a href="bookings.html">Bookings</a></li>
+            <li><a href="booking-history.html">Booking History</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="profile.html">Profile</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+
+<section class="container page-content">
+
+    <h1 class="section-title">Our Bus Routes</h1>
+
+    <div class="table-container">
+
+        <div class="route-search">
+
+            <h3>Search Bus Routes</h3>
+
+            <input
+                    type="text"
+                    id="searchStart"
+                    placeholder="Starting Point">
+
+            <input
+                    type="text"
+                    id="searchDestination"
+                    placeholder="Destination">
+
+            <button onclick="searchRoutes()">Search</button>
+
+            <button onclick="loadRoutes()">Show All Routes</button>
+
+        </div>
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>Route ID</th>
+                <th>Starting Point</th>
+                <th>Destination</th>
+                <th>Distance (KM)</th>
+                <th>Journey Time</th>
+                <th>Ticket Fare (Rs.)</th>
+            </tr>
+            </thead>
+
+            <tbody id="routeTable">
+
+            <tr>
+                <td colspan="6">Loading routes...</td>
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<footer>
+    <p>&copy; 2026 Go Bus AI. All Rights Reserved.</p>
+</footer>
+
+
+<script src="routes.js"></script>
+
+</body>
+</html>
