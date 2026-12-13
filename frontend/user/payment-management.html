@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Management | GoBus-AI</title>
+
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/payment-management.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">Go <span>Bus AI</span></div>
+
+    <nav>
+        <a href="routes.html">Routes</a>
+        <a href="payment-management.html" class="active">Payments</a>
+    </nav>
+</header>
+
+<main class="payment-page">
+
+    <section class="payment-heading">
+        <div>
+            <span class="eyebrow">GOBUS-AI / FINANCE</span>
+            <h1 class="section-title">Payment Management</h1>
+            <p class="page-description">
+                Manage passenger payments, update payment information
+                and monitor payment status.
+            </p>
+        </div>
+
+        <button type="button" id="refreshBtn" class="btn refresh-btn">
+            ↻ Refresh records
+        </button>
+    </section>
+
+    <!-- Payment Summary -->
+    <section class="payment-stats">
+
+        <div class="stat-card">
+            <span>Total Payments</span>
+            <strong id="totalPayments">0</strong>
+            <small>All payment records</small>
+        </div>
+
+        <div class="stat-card">
+            <span>Completed</span>
+            <strong id="completedPayments">0</strong>
+            <small>Successfully completed</small>
+        </div>
+
+        <div class="stat-card">
+            <span>Pending</span>
+            <strong id="pendingPayments">0</strong>
+            <small>Awaiting completion</small>
+        </div>
+
+        <div class="stat-card">
+            <span>Total Amount</span>
+            <strong id="totalAmount">LKR 0.00</strong>
+            <small>Recorded payment value</small>
+        </div>
+
+    </section>
+
+    <!-- Payment Form and Records -->
+    <section class="payment-layout">
+
+        <!-- Add / Update Payment Form -->
+        <div class="payment-panel form-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">PAYMENT DETAILS</span>
+                    <h2 id="formTitle">Add New Payment</h2>
+                </div>
+                <span class="panel-icon">+</span>
+            </div>
+
+            <p class="panel-help">
+                Enter the booking and payment information below.
+            </p>
+
+            <form id="paymentForm">
+
+                <label for="bookingId">
+                    Booking ID <span>*</span>
+                </label>
+                <input
+                        type="number"
+                        id="bookingId"
+                        placeholder="e.g. 1001"
+                        min="1"
+                        required
+                >
+
+                <label for="amount">
+                    Amount (LKR) <span>*</span>
+                </label>
+                <input
+                        type="number"
+                        id="amount"
+                        placeholder="e.g. 2500.00"
+                        min="0.01"
+                        step="0.01"
+                        required
+                >
+
+                <label for="paymentMethod">
+                    Payment Method <span>*</span>
+                </label>
+                <select id="paymentMethod" required>
+                    <option value="">Select a method</option>
+                    <option value="Cash">Cash</option>
+                    <option value="Card">Card</option>
+                    <option value="Online">Online</option>
+                </select>
+
+                <label for="paymentStatus">
+                    Payment Status <span>*</span>
+                </label>
+                <select id="paymentStatus" required>
+                    <option value="">Select a status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Failed">Failed</option>
+                    <option value="Refunded">Refunded</option>
+                </select>
+
+                <div class="form-actions">
+                    <button
+                            type="submit"
+                            id="submitPaymentBtn"
+                            class="btn"
+                    >
+                        Save Payment
+                    </button>
+
+                    <button
+                            type="button"
+                            id="cancelEditBtn"
+                            class="btn secondary-btn"
+                    >
+                        Cancel
+                    </button>
+                </div>
+
+                <p id="formMessage" class="payment-message"></p>
+
+            </form>
+        </div>
+
+        <!-- Payment Records -->
+        <div class="payment-panel records-panel">
+
+            <div class="panel-heading records-heading">
+                <div>
+                    <span class="eyebrow">TRANSACTION OVERVIEW</span>
+                    <h2>Payment Records</h2>
+                </div>
+
+                <span class="record-count" id="recordCount">
+                    0 records
+                </span>
+            </div>
+
+            <div class="record-tools">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                            type="text"
+                            id="searchPayment"
+                            placeholder="Search payment or booking ID..."
+                    >
+                </div>
+
+                <select id="statusFilter">
+                    <option value="">All statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Failed">Failed</option>
+                    <option value="Refunded">Refunded</option>
+                </select>
+
+            </div>
+
+            <div class="payment-table-wrap">
+                <table class="payment-table">
+
+                    <thead>
+                    <tr>
+                        <th>Payment ID</th>
+                        <th>Booking ID</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="paymentTableBody">
+                    <tr>
+                        <td colspan="7" class="table-state">
+                            Loading payment records...
+                        </td>
+                    </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+            <p class="table-note">
+                Payment records are retrieved from the GoBus-AI Payment Service.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Go Bus AI. All Rights Reserved.</p>
+</footer>
+
+<script src="payment-management.js"></script>
+
+</body>
+</html>
