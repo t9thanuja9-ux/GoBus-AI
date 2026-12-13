@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Bus AI | Users</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/nav.css">
+    <link rel="stylesheet" href="styles/auth.css">
+    <link rel="stylesheet" href="styles/users.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Go <span>Bus AI</span></h2>
+            <ul>
+                <li><a href="admin.html">Dashboard</a></li>
+                <li><a href="buses.html">Buses</a></li>
+                <li><a href="routes.html">Routes</a></li>
+                <li><a href="bookings.html">Bookings</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="admin-container">
+
+        <h1>User Management</h1>
+        <p>View, enable, disable and remove user accounts.</p>
+
+        <section class="users-section">
+            <h2>All Users</h2>
+
+            <p id="usersMessage" class="form-message"></p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="usersTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Go Bus AI. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/user-api.js"></script>
+    <script src="js/users.js"></script>
+</body>
+
+</html>

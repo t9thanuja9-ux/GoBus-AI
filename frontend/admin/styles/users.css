@@ -1,0 +1,48 @@
+.admin-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.users-section {
+    background: #111c2d;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 15px;
+    border: 1px solid #26364d;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.status-btn,
+.remove-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 3px;
+}
+
+.status-btn {
+    background: #f59e0b;
+    color: #111;
+}
+
+.remove-btn {
+    background: #ef4444;
+    color: white;
+}
+
+.badge-active {
+    color: #00e6a0;
+    font-weight: bold;
+}
+
+.badge-disabled {
+    color: #f87171;
+    font-weight: bold;
+}

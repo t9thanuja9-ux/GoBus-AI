@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Bus AI</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/nav.css">
+    <link rel="stylesheet" href="styles/auth.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Go <span>Bus AI</span></h2>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="buses.html">Buses</a></li>
+                <li><a href="routes.html">Routes</a></li>
+                <li><a href="bookings.html">Bookings</a></li>
+                <li><a href="booking-history.html">Booking History</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a class="active" href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="container page-content">
+        <h1 class="section-title">Login</h1>
+
+        <form id="loginForm" class="booking-form" novalidate>
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="you@example.com" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Your password" required>
+
+            <button type="submit" class="btn" id="loginBtn">Login</button>
+
+            <p id="loginMessage" class="form-message"></p>
+            <p class="form-link">No account? <a href="register.html">Register here</a></p>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Go Bus AI. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/user-api.js"></script>
+    <script src="js/login.js"></script>
+</body>
+
+</html>
