@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8082/api/routes";
+const API_URL = "http://localhost:8080/api/routes";
 
 const routeTable = document.getElementById("routeTable");
 

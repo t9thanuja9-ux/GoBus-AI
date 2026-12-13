@@ -1,5 +1,5 @@
 // Route Management API URL
-const API_URL = "http://localhost:8082/api/routes";
+const API_URL = "http://localhost:8080/api/routes";
 
 // HTML Elements
 const routeForm = document.getElementById("routeForm");
