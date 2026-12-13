@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Bus AI</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/buss.css">
+    <script src="buss.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Go <span>Bus AI</span></h2>
+            <ul>
+                <li><a href="admin.html">Dashboard</a></li>
+                <li><a class="active" href="buses.html">Buses</a></li>
+                <li><a href="routes.html">Routes</a></li>
+                <li><a href="bookings.html">Bookings</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="admin-container">
+
+        <h1>Bus Management</h1>
+        <p class="admin-subtitle">
+            <font color="gray">Add, update and manage your buses.</font>
+        </p><br>
+        <section class="admin-section">
+
+
+
+            <h2 id="formTitle">Add New Bus</h2>
+
+            <form id="busForm" class="bus-admin-form">
+
+                <input type="hidden" id="editIndex" value="">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Bus Registration Number</label>
+                        <input type="text" id="busNumber" placeholder="NB-1234" maxlength="30" required>
+                    </div>
+
+                    <div>
+                        <label>Bus Type</label>
+                        <select id="busType" required>
+                        <option value="">Select Type</option>
+                        <option>Normal</option>
+                        <option>Semi Luxury</option>
+                        <option>Luxury</option>
+                        <option>AC</option>
+                    </select>
+                    </div>
+
+                    <div>
+                        <label>Seating Capacity</label>
+                        <input type="number" id="totalCapacity" min="1" max="120" placeholder="45" required>
+                    </div>
+
+                    <div>
+                        <label>Status</label>
+                        <select id="busStatus" required>
+                        <option value="ACTIVE">Active</option>
+                        <option value="MAINTENANCE">Maintenance</option>
+                        <option value="INACTIVE">Inactive</option>
+                    </select>
+                    </div>
+
+                    <div>
+                        <label>Availability</label>
+                        <select id="busAvailable" required>
+                        <option value="true">Available</option>
+                        <option value="false">Not Available</option>
+                    </select>
+                    </div>
+
+                    <div>
+                        <label>Route (optional)</label>
+                        <select id="routeId">
+                        <option value="">No route assigned</option>
+                    </select>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn" id="saveBusBtn">
+                    Add Bus
+                </button>
+
+                    <button type="button" class="cancel-btn" id="cancelEdit" hidden>
+                    Cancel
+                </button>
+                </div>
+
+                <p id="busMessage"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Bus List -->
+
+        <section class="admin-section bus-list-section">
+
+            <h2>Registered Buses</h2>
+
+            <div class="table-container">
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>Bus Number</th>
+                            <th>Type</th>
+                            <th>Seats</th>
+                            <th>Status</th>
+                            <th>Availability</th>
+                            <th>Route</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="busTable"></tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 BusGo Admin</p>
+    </footer>
+
+</body>
+
+</html>
