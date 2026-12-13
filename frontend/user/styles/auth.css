@@ -1,0 +1,62 @@
+.form-message {
+    margin-top: 15px;
+    color: #00e6a0;
+    text-align: center;
+    min-height: 20px;
+}
+
+.form-message.error {
+    color: #f87171;
+}
+
+.form-link {
+    margin-top: 18px;
+    text-align: center;
+    color: #cbd5e1;
+}
+
+.form-link a {
+    color: #00d4ff;
+    text-decoration: none;
+}
+
+.profile-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.btn-danger {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    background: #ffffff;
+    color: #ef4444;
+}
+
+.profile-form {
+    margin-top: 35px;
+}
+
+.profile-form h2 {
+    color: #00d4ff;
+    text-align: center;
+}
+
+.profile-actions .btn {
+    font-size: 16px;
+}
+
+@media (max-width: 700px) {
+    .booking-form .form-link {
+        color: #475569;
+    }
+
+    .profile-form h2 {
+        color: #0b4f6c;
+    }
+}

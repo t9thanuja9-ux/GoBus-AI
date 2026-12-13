@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Bus AI</title>
+    <link rel="stylesheet" href="styles/nav.css">
+    <link rel="stylesheet" href="styles/profile.css">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/auth.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Go <span>Bus AI</span></h2>
+            <ul>
+                <li><a href="admin.html">Dashboard</a></li>
+                <li><a href="buses.html">Buses</a></li>
+                <li><a href="routes.html">Routes</a></li>
+                <li><a href="bookings.html">Bookings</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a class="active" href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="container page-content">
+        <h1 class="section-title">My Profile</h1>
+
+        <div class="contact-card">
+            <div class="profile-icon">👤</div>
+
+            <h2>Admin Profile</h2>
+
+            <p><strong>Name:</strong> <span id="profileName">Loading...</span></p>
+            <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+            <p><strong>Phone:</strong> <span id="profilePhone"></span></p>
+            <p><strong>Account Type:</strong> <span id="profileRole"></span></p>
+
+            <div class="profile-actions">
+                <a href="users.html" class="btn">Manage Users</a>
+                <a href="bookings.html" class="btn">Bookings</a>
+                <a href="../user/change-password.html" class="btn">Change Password</a>
+                <button type="button" class="btn btn-danger" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+
+        <form id="profileForm" class="booking-form profile-form" novalidate>
+            <h2>Edit Profile</h2>
+
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" required>
+
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="0771234567" required>
+
+            <button type="submit" class="btn" id="saveBtn">Save Changes</button>
+
+            <p id="profileMessage" class="form-message"></p>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Go Bus AI. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/user-api.js"></script>
+    <script src="js/admin-profile.js"></script>
+</body>
+
+</html>

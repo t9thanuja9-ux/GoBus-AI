@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Bus AI</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/nav.css">
+    <link rel="stylesheet" href="styles/auth.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Go <span>Bus AI</span></h2>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="buses.html">Buses</a></li>
+                <li><a href="routes.html">Routes</a></li>
+                <li><a href="bookings.html">Bookings</a></li>
+                <li><a href="booking-history.html">Booking History</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a class="active" href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="container page-content">
+        <h1 class="section-title">Create Account</h1>
+
+        <form id="registerForm" class="booking-form" novalidate>
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="Your full name" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="you@example.com" required>
+
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="0771234567" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="8+ characters, letters and numbers" required>
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Type password again" required>
+
+            <button type="submit" class="btn" id="registerBtn">Register</button>
+
+            <p id="registerMessage" class="form-message"></p>
+            <p class="form-link">Already have an account? <a href="login.html">Login here</a></p>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Go Bus AI. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/user-api.js"></script>
+    <script src="js/register.js"></script>
+</body>
+
+</html>
