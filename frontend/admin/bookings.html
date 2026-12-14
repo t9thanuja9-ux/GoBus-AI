@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Management | GoBus-AI</title>
+
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/nav.css">
+    <link rel="stylesheet" href="styles/bookings.css">
+
+    <style>
+        .admin-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .booking-panel {
+            background: #1b2e47;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #40536a;
+        }
+
+        th {
+            background: #0784a5;
+        }
+
+        .search {
+            padding: 12px;
+            width: 100%;
+            max-width: 350px;
+            border-radius: 6px;
+            border: 1px solid #40536a;
+            margin-top: 15px;
+        }
+
+        .message {
+            margin-top: 15px;
+            color: #ff7777;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">Go <span>Bus AI</span></h2>
+        <ul>
+            <li><a href="admin.html">Dashboard</a></li>
+            <li><a href="buses.html">Buses</a></li>
+            <li><a href="routes.html">Routes</a></li>
+            <li><a class="active" href="bookings.html">Bookings</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="profile.html">Profile</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="admin-container">
+
+    <h1>Booking Management</h1>
+    <p>View and monitor passenger bookings.</p>
+
+    <section class="booking-panel">
+
+        <button type="button" id="refreshBookings">Refresh Bookings</button>
+
+        <br>
+
+        <input
+            type="text"
+            id="searchBooking"
+            class="search"
+            placeholder="Search by Booking ID or Passenger Name">
+
+        <div style="overflow-x:auto;">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Passenger</th>
+                        <th>Email</th>
+                        <th>Bus Number</th>
+                        <th>Travel Date</th>
+                        <th>Seats</th>
+                        <th>Total Fare</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookingTable">
+                    <tr>
+                        <td colspan="8">Loading bookings...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <p id="bookingMessage" class="message"></p>
+
+    </section>
+
+</main>
+
+<script>
+const BOOKING_URL = "http://localhost:8080/api/bookings";
+
+let bookings = [];
+
+async function loadBookings() {
+
+    const table = document.getElementById("bookingTable");
+    const message = document.getElementById("bookingMessage");
+
+    table.innerHTML =
+        '<tr><td colspan="8">Loading bookings...</td></tr>';
+
+    try {
+
+        const response = await fetch(BOOKING_URL);
+
+        if (!response.ok) {
+            throw new Error("Unable to retrieve bookings.");
+        }
+
+        const data = await response.json();
+
+        bookings = Array.isArray(data) ? data : [];
+
+        displayBookings();
+
+        message.textContent = "";
+
+    } catch (error) {
+
+        console.error(error);
+
+        table.innerHTML =
+            '<tr><td colspan="8">Unable to load bookings.</td></tr>';
+
+        message.textContent =
+            "Please check whether Booking Service is running.";
+    }
+}
+
+function displayBookings() {
+
+    const search = document
+        .getElementById("searchBooking")
+        .value.toLowerCase();
+
+    const filtered = bookings.filter(booking => {
+
+        const id = String(booking.id ?? "").toLowerCase();
+
+        const name = String(
+            booking.passengerName ?? ""
+        ).toLowerCase();
+
+        return id.includes(search) || name.includes(search);
+    });
+
+    const table = document.getElementById("bookingTable");
+
+    if (filtered.length === 0) {
+
+        table.innerHTML =
+            '<tr><td colspan="8">No bookings found.</td></tr>';
+
+        return;
+    }
+
+    table.innerHTML = filtered.map(booking => `
+        <tr>
+            <td>${booking.id ?? "—"}</td>
+            <td>${booking.passengerName ?? "—"}</td>
+            <td>${booking.passengerEmail ?? "—"}</td>
+            <td>${booking.busNumber ?? "—"}</td>
+            <td>${booking.travelDate ?? "—"}</td>
+            <td>${booking.seatCount ?? "—"}</td>
+            <td>LKR ${Number(booking.totalFare ?? 0).toFixed(2)}</td>
+            <td>${booking.status ?? "—"}</td>
+        </tr>
+    `).join("");
+}
+
+document.getElementById("searchBooking")
+    .addEventListener("input", displayBookings);
+
+document.getElementById("refreshBookings")
+    .addEventListener("click", loadBookings);
+
+loadBookings();
+</script>
+
+</body>
+</html>

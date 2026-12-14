@@ -4,61 +4,151 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Go Bus AI</title>
+    <title>Go Bus AI - Create Account</title>
+
     <link rel="stylesheet" href="styles/style.css">
-    <link rel="stylesheet" href="styles/nav.css">
     <link rel="stylesheet" href="styles/auth.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: #0b1424;
+        }
+
+        .auth-header {
+            text-align: center;
+            padding: 22px;
+            background: #17263d;
+        }
+
+        .auth-header .logo {
+            color: white;
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .auth-header .logo span {
+            color: #00c8e8;
+        }
+
+        .register-wrapper {
+            max-width: 480px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #17263d;
+            border: 1px solid #30435f;
+            border-radius: 15px;
+        }
+
+        .register-subtitle {
+            text-align: center;
+            color: #b8c4d6;
+            margin-bottom: 25px;
+        }
+
+        .register-wrapper input {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .register-wrapper .btn {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .form-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .form-link a,
+        .back-link {
+            color: #00c8e8;
+            text-decoration: none;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 550px) {
+            .register-wrapper {
+                margin: 25px 15px;
+                padding: 22px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <header>
-        <nav class="navbar">
-            <h2 class="logo">Go <span>Bus AI</span></h2>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="buses.html">Buses</a></li>
-                <li><a href="routes.html">Routes</a></li>
-                <li><a href="bookings.html">Bookings</a></li>
-                <li><a href="booking-history.html">Booking History</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a class="active" href="profile.html">Profile</a></li>
-            </ul>
-        </nav>
+    <header class="auth-header">
+        <h2 class="logo">Go <span>Bus AI</span></h2>
     </header>
 
-    <section class="container page-content">
-        <h1 class="section-title">Create Account</h1>
+    <main class="container page-content">
 
-        <form id="registerForm" class="booking-form" novalidate>
-            <label for="fullName">Full Name</label>
-            <input type="text" id="fullName" placeholder="Your full name" required>
+        <div class="register-wrapper">
 
-            <label for="email">Email</label>
-            <input type="email" id="email" placeholder="you@example.com" required>
+            <h1 class="section-title">Create Account</h1>
 
-            <label for="phone">Phone</label>
-            <input type="tel" id="phone" placeholder="0771234567" required>
+            <p class="register-subtitle">
+                Register now and enjoy your journey with Go Bus AI.
+            </p>
 
-            <label for="password">Password</label>
-            <input type="password" id="password" placeholder="8+ characters, letters and numbers" required>
+            <form id="registerForm" class="booking-form" novalidate>
 
-            <label for="confirmPassword">Confirm Password</label>
-            <input type="password" id="confirmPassword" placeholder="Type password again" required>
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="name"
+                    placeholder="Enter your full name"
+                    autocomplete="name" required>
 
-            <button type="submit" class="btn" id="registerBtn">Register</button>
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                    placeholder="you@example.com"
+                    autocomplete="email" required>
 
-            <p id="registerMessage" class="form-message"></p>
-            <p class="form-link">Already have an account? <a href="login.html">Login here</a></p>
-        </form>
-    </section>
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone"
+                    placeholder="0771234567"
+                    autocomplete="tel" required>
 
-    <footer>
-        <p>&copy; 2026 Go Bus AI. All Rights Reserved.</p>
-    </footer>
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"
+                    placeholder="8+ characters, letters and numbers"
+                    autocomplete="new-password" required>
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                    name="confirmPassword"
+                    placeholder="Confirm your password"
+                    autocomplete="new-password" required>
+
+                <button type="submit" class="btn" id="registerBtn">
+                    Register
+                </button>
+
+                <p id="registerMessage" class="form-message"></p>
+
+                <p class="form-link">
+                    Already have an account?
+                    <a href="login.html?role=USER">Login here</a>
+                </p>
+
+            </form>
+
+            <a href="role-selection.html" class="back-link">
+                Back to Account Selection
+            </a>
+
+        </div>
+
+    </main>
 
     <script src="js/user-api.js"></script>
     <script src="js/register.js"></script>
-</body>
 
+</body>
 </html>

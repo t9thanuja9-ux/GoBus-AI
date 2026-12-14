@@ -1,6 +1,6 @@
 // Bus Management (Admin) - connected to the Bus Service REST API (Spring Boot, MySQL)
-const API_URL = "http://localhost:8083/api/buses";
-const ROUTES_API_URL = "http://localhost:8082/api/routes"; // Route Management service (read only)
+const API_URL = "http://localhost:8080/api/buses";
+const ROUTES_API_URL = "http://localhost:8080/api/routes"; // Route Management service (read only)
 
 const busForm = document.getElementById("busForm");
 const busTable = document.getElementById("busTable");

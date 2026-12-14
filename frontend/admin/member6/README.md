@@ -9,13 +9,13 @@ This is an additive admin console under `frontend/admin/member6/`. Existing proj
 4. Sign in through the existing user login page; an authenticated account with role `ADMIN` is required. The existing login page stores `gobusToken` and `gobusUser` in localStorage.
 
 ## Existing APIs used
-- User: `GET /api/admin/users`, `PATCH /api/admin/users/{id}/status`, `DELETE /api/admin/users/{id}`, `GET /api/users/me`, `POST /api/auth/logout` on `http://localhost:8081`.
-- Bus: `GET /api/buses` on `http://localhost:8083`.
-- Route: `GET /api/routes` on `http://localhost:8082`.
-- Payment: `GET /api/payments` configured to `http://localhost:8084` by default.
+- User: `GET /api/admin/users`, `PATCH /api/admin/users/{id}/status`, `DELETE /api/admin/users/{id}`, `GET /api/users/me`, `POST /api/auth/logout` on `http://localhost:8080`.
+- Bus: `GET /api/buses` on `http://localhost:8080`.
+- Route: `GET /api/routes` on `http://localhost:8080`.
+- Payment: `GET /api/payments` configured to `http://localhost:8080` by default.
 
 ## Known integration blockers (verified from supplied source configuration)
-- The supplied local package now configures Bus Service on port `8083` and Payment Service on port `8084`. Confirm this port allocation with the Payment Service owner before merging. The admin console uses `http://localhost:8084/api` as its default payment API base.
+- The integrated configuration uses Bus Service on port `8083` and Payment Service on port `8085`. The admin console calls the API Gateway on port `8080`.
 - No Booking Service or booking REST controller/API was present in the supplied repository files. Booking management is therefore not represented as working functionality.
 - The supplied local run was checked: all four services started, the dashboard showed all APIs responding, and the Users list request returned HTTP 200. Bus and Payment lists were empty because no records were present. User write actions and every endpoint were not independently verified; repeat tests after integration.
 - Existing User Service authentication is token-based; this console checks for a logged-in user with role `ADMIN`. Authorization enforcement remains in the existing User Service for admin user endpoints. Bus/Route/Payment APIs as supplied do not show admin-role enforcement; do not expose these endpoints publicly in a production deployment without adding server-side authorization with the owning members.

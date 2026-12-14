@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Bus AI - Select Account</title>
+
+    <link rel="stylesheet" href="styles/style.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0b1424;
+            font-family: Arial, sans-serif;
+        }
+
+        .selection-container {
+            width: 90%;
+            max-width: 750px;
+            text-align: center;
+            padding: 40px 25px;
+        }
+
+        .selection-container h1 {
+            color: white;
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .selection-container h1 span {
+            color: #00c8e8;
+        }
+
+        .selection-container p {
+            color: #b8c4d6;
+            margin-bottom: 35px;
+        }
+
+        .role-cards {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .role-card {
+            width: 250px;
+            padding: 35px 20px;
+            background: #17263d;
+            border: 1px solid #30435f;
+            border-radius: 15px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .role-card:hover {
+            transform: translateY(-8px);
+            border-color: #00c8e8;
+        }
+
+        .role-card .icon {
+            font-size: 45px;
+            color: #00c8e8;
+        }
+
+        .role-card h2 {
+            color: white;
+            margin: 15px 0;
+        }
+
+        .role-card span {
+            color: #00c8e8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="selection-container">
+
+        <h1>Go <span>Bus AI</span></h1>
+
+        <p>Welcome! Please select your account type to continue.</p>
+
+        <div class="role-cards">
+
+            <a href="login.html?role=USER" class="role-card">
+
+                <div class="icon">USER</div>
+
+                <h2>User</h2>
+
+                <span>Continue as User</span>
+
+            </a>
+
+            <a href="login.html?role=ADMIN" class="role-card">
+
+                <div class="icon">ADMIN</div>
+
+                <h2>Admin</h2>
+
+                <span>Continue as Admin</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
