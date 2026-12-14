@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Bus AI - Book Your Seat</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/nav.css">
+    <script src="js/bookings.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Go <span>Bus AI</span></h2>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="buses.html">Buses</a></li>
+                <li><a href="routes.html">Routes</a></li>
+                <li><a class="active" href="bookings.html">Bookings</a></li>
+                <li><a href="booking-history.html">Booking History</a></li>
+                <li><a href="payment-management.html">Payments</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="container page-content">
+        <h1 class="section-title">Book Your Bus Seat</h1>
+
+        <form id="bookingForm" class="booking-form">
+            <label for="passengerName">Passenger Name</label>
+            <input type="text" id="passengerName" placeholder="Enter your full name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="e.g. 0771234567">
+
+            <label for="routeSelect">Select Route</label>
+            <select id="routeSelect" required>
+                <option value="">Loading available routes...</option>
+            </select>
+
+            <label for="busSelect">Choose Bus</label>
+            <select id="busSelect" required>
+                <option value="">Select a route first or choose a bus</option>
+            </select>
+
+            <label for="busNumber">Bus Number</label>
+            <input type="text" id="busNumber" placeholder="Auto-filled or enter bus number (e.g. ND-4088)" required>
+
+            <label for="travelDate">Travel Date</label>
+            <input type="date" id="travelDate" required>
+
+            <label for="departureTime">Departure Time</label>
+            <input type="text" id="departureTime" value="08:00 AM" placeholder="e.g. 08:00 AM">
+
+            <label for="availableSeats">Available Seats</label>
+            <input type="number" id="availableSeats" readonly placeholder="Auto calculated">
+
+            <label for="seats">Number of Seats</label>
+            <input type="number" id="seats" min="1" max="15" value="1" required>
+
+            <label for="seatNumbers">Preferred Seat Numbers (Optional)</label>
+            <input type="text" id="seatNumbers" placeholder="e.g. A1, A2">
+
+            <label for="unitFare">Ticket Fare per Seat (LKR)</label>
+            <input type="text" id="unitFare" readonly placeholder="Auto calculated">
+
+            <label for="totalFare">Total Booking Fare (LKR)</label>
+            <input type="text" id="totalFare" readonly placeholder="Auto calculated">
+
+            <button type="submit" id="confirmBookingBtn" class="btn">Confirm Booking</button>
+            <button type="button" class="btn" id="dticket">Download Ticket</button>
+
+            <p id="bookingMessage"></p>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Go Bus AI. All Rights Reserved.</p>
+    </footer>
+
+</body>
+
+</html>
