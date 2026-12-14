@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking History | Go Bus AI</title>
+
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/nav.css">
+    <link rel="stylesheet" href="styles/booking-history.css">
+    <script src="js/booking-history.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Go <span>Bus AI</span></h2>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="buses.html">Buses</a></li>
+                <li><a href="routes.html">Routes</a></li>
+                <li><a href="bookings.html">Bookings</a></li>
+                <li><a class="active" href="booking-history.html">Booking History</a></li>
+                <li><a href="payment-management.html">Payments</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="history-container">
+
+        <div class="history-heading">
+            <h1>My Booking History</h1>
+            <p>View, update, or cancel your bus reservations.</p>
+        </div>
+
+        <div class="history-stats">
+            <div class="history-stat">
+                <h3 id="totalBookings">0</h3>
+                <p>Total Bookings</p>
+            </div>
+
+            <div class="history-stat">
+                <h3 id="confirmedBookings">0</h3>
+                <p>Confirmed Bookings</p>
+            </div>
+
+            <div class="history-stat">
+                <h3 id="totalSeats">0</h3>
+                <p>Active Seats Booked</p>
+            </div>
+        </div>
+
+        <div class="route-search" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <input type="text" id="filterEmail" placeholder="Filter by Passenger Email...">
+            <input type="text" id="searchReference" placeholder="Lookup Reference (e.g. GB-2026...)">
+            <button type="button" id="filterBtn">Search</button>
+            <button type="button" id="resetFilterBtn">Show All</button>
+        </div>
+
+        <p id="historyMessage" style="margin-bottom: 15px; color: #00e6a0;"></p>
+
+        <!-- Edit Booking Panel (hidden until user clicks Edit on a booking) -->
+        <div id="editBookingPanel" class="booking-form" style="display:none; margin-bottom: 30px;">
+            <h3 style="color:#00d4ff; margin-bottom:10px;">Update Booking (<span id="editRefLabel"></span>)</h3>
+            <input type="hidden" id="editBookingId">
+
+            <label for="editPassengerName">Passenger Name</label>
+            <input type="text" id="editPassengerName" required>
+
+            <label for="editPassengerEmail">Passenger Email</label>
+            <input type="email" id="editPassengerEmail" required>
+
+            <label for="editTravelDate">Travel Date</label>
+            <input type="date" id="editTravelDate" required>
+
+            <label for="editSeatCount">Number of Seats</label>
+            <input type="number" id="editSeatCount" min="1" max="15" required>
+
+            <label for="editSeatNumbers">Seat Numbers</label>
+            <input type="text" id="editSeatNumbers">
+
+            <div style="display:flex; gap:10px;">
+                <button type="button" id="saveEditBtn" class="btn">Save Changes</button>
+                <button type="button" id="cancelEditPanelBtn" class="btn" style="background:#475569; color:#fff;">Close</button>
+            </div>
+        </div>
+
+        <div class="history-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Passenger</th>
+                        <th>Route</th>
+                        <th>Bus Number</th>
+                        <th>Travel Date</th>
+                        <th>Seats</th>
+                        <th>Total Fare</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyTable">
+                    <tr>
+                        <td colspan="9">Loading bookings...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="emptyHistory" class="empty-history" style="display:none">
+            <h2>No Bookings Found</h2>
+            <p>Your booking history will appear here once you reserve a seat.</p>
+            <a href="bookings.html" class="book-btn">Book a Bus</a>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Go Bus AI. All Rights Reserved.</p>
+    </footer>
+
+</body>
+
+</html>
