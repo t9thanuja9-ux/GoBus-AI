@@ -1,0 +1,186 @@
+/* =================================
+   ADMIN BOOKING MANAGEMENT
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0d1728;
+    color: #ffffff;
+}
+
+/* Main Container */
+
+.admin-container {
+    width: 92%;
+    max-width: 1250px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+.admin-container h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.admin-container > p {
+    color: #bdc9d8;
+    margin-bottom: 25px;
+}
+
+/* Booking Panel */
+
+.booking-panel {
+    background: #1b2e47;
+    border: 1px solid #304862;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Refresh Button */
+
+#refreshBookings {
+    background: #08b6d5;
+    color: #071827;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#refreshBookings:hover {
+    background: #00d4f5;
+    transform: translateY(-2px);
+}
+
+/* Search Input */
+
+.search {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 20px 0;
+    padding: 13px 15px;
+    border-radius: 7px;
+    border: 1px solid #405873;
+    background: #101c2d;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+}
+
+.search:focus {
+    border-color: #08c5e5;
+    box-shadow: 0 0 0 2px rgba(8, 197, 229, 0.15);
+}
+
+.search::placeholder {
+    color: #8998aa;
+}
+
+/* Table Wrapper */
+
+.booking-panel > div {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+/* Booking Table */
+
+table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+    background: #1b2e47;
+}
+
+thead {
+    background: #0784a5;
+}
+
+th {
+    color: #ffffff;
+    padding: 16px 13px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+td {
+    padding: 16px 13px;
+    border-bottom: 1px solid #354b64;
+    color: #e8eef5;
+    font-size: 14px;
+}
+
+tbody tr {
+    transition: background 0.2s;
+}
+
+tbody tr:hover {
+    background: #263e5c;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Booking Status */
+
+td:last-child {
+    font-weight: bold;
+}
+
+/* Message */
+
+.message {
+    margin-top: 18px;
+    color: #ff8585;
+    font-size: 14px;
+}
+
+/* Loading / Empty Messages */
+
+#bookingTable td[colspan] {
+    text-align: center;
+    padding: 30px;
+    color: #bdc9d8;
+}
+
+/* Responsive Design */
+
+@media screen and (max-width: 768px) {
+
+    .admin-container {
+        width: 96%;
+        margin: 25px auto;
+        padding: 12px;
+    }
+
+    .admin-container h1 {
+        font-size: 24px;
+    }
+
+    .booking-panel {
+        padding: 15px;
+    }
+
+    .search {
+        max-width: 100%;
+    }
+
+    th, td {
+        padding: 12px 10px;
+    }
+}

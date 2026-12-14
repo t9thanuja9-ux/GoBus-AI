@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Go Bus AI</title>
+
+    <link rel="stylesheet" href="styles/style.css">
+
+    <style>
+        body {
+            margin: 0;
+            background: #0b1424;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .main-navbar {
+            min-height: 70px;
+            padding: 0 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #17263d;
+            border-bottom: 1px solid #30435f;
+        }
+
+        .navbar-logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .navbar-logo span {
+            color: #00c8e8;
+        }
+
+        .navbar-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .navbar-links a:hover,
+        .navbar-links a.active {
+            color: #00c8e8;
+        }
+
+        .contact-container {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        .contact-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .contact-heading h1 {
+            color: #00c8e8;
+            font-size: 34px;
+        }
+
+        .contact-heading p {
+            color: #b8c4d6;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .contact-card {
+            background: #1b2d46;
+            border: 1px solid #30435f;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .contact-card h2 {
+            color: #00c8e8;
+            margin-bottom: 25px;
+        }
+
+        .contact-item {
+            margin-bottom: 25px;
+        }
+
+        .contact-item h3 {
+            color: white;
+            font-size: 16px;
+        }
+
+        .contact-item p {
+            color: #b8c4d6;
+            line-height: 1.6;
+        }
+
+        .contact-form label {
+            display: block;
+            margin: 15px 0 8px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            background: #101d30;
+            border: 1px solid #405773;
+            border-radius: 6px;
+            color: white;
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #00b9dc;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .contact-form button:hover {
+            background: #00d5f5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #17263d;
+            color: #b8c4d6;
+        }
+
+        @media(max-width: 750px) {
+            .main-navbar {
+                flex-direction: column;
+                padding: 15px;
+                gap: 15px;
+            }
+
+            .navbar-links {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="main-navbar">
+
+    <div class="navbar-logo">
+        Go <span>Bus AI</span>
+    </div>
+
+    <nav class="navbar-links">
+        <a href="index.html">Home</a>
+        <a href="buses.html">Buses</a>
+        <a href="routes.html">Routes</a>
+        <a href="bookings.html">Bookings</a>
+        <a href="booking-history.html">Booking History</a>
+        <a href="payment-management.html">Payments</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+
+</header>
+
+<main class="contact-container">
+
+    <section class="contact-heading">
+        <h1>Contact Us</h1>
+        <p>We are here to help you. Get in touch with Go Bus AI.</p>
+    </section>
+
+    <section class="contact-content">
+
+        <div class="contact-card">
+
+            <h2>Get In Touch</h2>
+
+            <div class="contact-item">
+                <h3>About Go Bus AI</h3>
+                <p>
+                    Go Bus AI provides a convenient platform
+                    for passengers to search buses, manage bookings
+                    and manage their payments.
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <h3>Customer Support</h3>
+                <p>
+                    For booking, payment and account-related
+                    questions, contact the Go Bus AI support team.
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <h3>Working Hours</h3>
+                <p>Monday - Friday</p>
+                <p>8:00 AM - 5:00 PM</p>
+            </div>
+
+        </div>
+
+        <div class="contact-card">
+
+            <h2>Send a Message</h2>
+
+            <form class="contact-form" id="contactForm">
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required>
+
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" required></textarea>
+
+                <button type="submit">Send Message</button>
+
+                <p id="contactMessage"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Go Bus AI. All Rights Reserved.</p>
+</footer>
+
+<script>
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        document.getElementById("contactMessage").textContent =
+            "Contact form UI is ready. Message submission requires backend integration.";
+    });
+</script>
+
+</body>
+</html>

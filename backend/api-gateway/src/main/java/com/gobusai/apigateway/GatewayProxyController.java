@@ -43,24 +43,47 @@ public class GatewayProxyController {
     );
 
     private final RestClient restClient;
-    private final String routeServiceUrl;
+    private final java.util.Map<String, String> serviceUrls;
 
     public GatewayProxyController(
             RestClient gatewayRestClient,
-            @Value("${gobus.services.route-service-url:http://localhost:8082}") String routeServiceUrl
+            @Value("${gobus.services.route-service-url:http://localhost:8082}") String routeServiceUrl,
+            @Value("${gobus.services.bus-service-url:http://localhost:8083}") String busServiceUrl,
+            @Value("${gobus.services.booking-service-url:http://localhost:8084}") String bookingServiceUrl,
+            @Value("${gobus.services.payment-service-url:http://localhost:8085}") String paymentServiceUrl,
+            @Value("${gobus.services.user-service-url:http://localhost:8081}") String userServiceUrl
     ) {
         this.restClient = gatewayRestClient;
-        this.routeServiceUrl = routeServiceUrl.endsWith("/")
-                ? routeServiceUrl.substring(0, routeServiceUrl.length() - 1)
-                : routeServiceUrl;
+        this.serviceUrls = java.util.Map.of(
+                "/api/routes", normalize(routeServiceUrl),
+                "/api/buses", normalize(busServiceUrl),
+                "/api/bookings", normalize(bookingServiceUrl),
+                "/api/payments", normalize(paymentServiceUrl),
+                "/api/auth", normalize(userServiceUrl),
+                "/api/users", normalize(userServiceUrl),
+                "/api/admin/users", normalize(userServiceUrl)
+        );
     }
 
-    @RequestMapping("/api/routes/**")
-    public ResponseEntity<byte[]> proxyRoutes(
+    private static String normalize(String url) {
+        return url.endsWith("/") ? url.substring(0, url.length() - 1) : url;
+    }
+
+    @RequestMapping({
+            "/api/routes/**", "/api/buses/**", "/api/bookings/**",
+            "/api/payments/**", "/api/auth/**", "/api/users/**", "/api/admin/users/**"
+    })
+    public ResponseEntity<byte[]> proxyApi(
             HttpServletRequest request,
             @RequestBody(required = false) byte[] body
     ) {
-        return forwardRequest(request, body, routeServiceUrl);
+        String path = request.getRequestURI();
+        String serviceBaseUrl = serviceUrls.entrySet().stream()
+                .filter(entry -> path.equals(entry.getKey()) || path.startsWith(entry.getKey() + "/"))
+                .max(java.util.Comparator.comparingInt(entry -> entry.getKey().length()))
+                .map(java.util.Map.Entry::getValue)
+                .orElseThrow(() -> new IllegalArgumentException("No service route configured for " + path));
+        return forwardRequest(request, body, serviceBaseUrl);
     }
 
     private ResponseEntity<byte[]> forwardRequest(

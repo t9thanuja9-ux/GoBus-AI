@@ -1,6 +1,6 @@
 // User bus display - loads active, available buses from the Bus Service REST API
-const BUS_API_URL = "http://localhost:8083/api/buses?status=ACTIVE&available=true";
-const ROUTES_API_URL = "http://localhost:8082/api/routes"; // Route Management service (read only)
+const BUS_API_URL = "http://localhost:8080/api/buses?status=ACTIVE&available=true";
+const ROUTES_API_URL = "http://localhost:8080/api/routes"; // Route Management service (read only)
 
 const busList = document.getElementById("busList");
 

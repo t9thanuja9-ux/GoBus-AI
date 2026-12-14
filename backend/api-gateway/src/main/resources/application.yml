@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: ${GATEWAY_PORT:8080}
 
 spring:
   application:
@@ -12,5 +12,11 @@ management:
         include: health,info
 
 gobus:
+  gateway:
+    allowed-origins: ${GATEWAY_ALLOWED_ORIGINS:http://localhost:5500,http://127.0.0.1:5500,http://localhost:3000,http://127.0.0.1:3000}
   services:
-    route-service-url: http://localhost:8082
+    route-service-url: ${ROUTE_SERVICE_URL:http://localhost:8082}
+    bus-service-url: ${BUS_SERVICE_URL:http://localhost:8083}
+    booking-service-url: ${BOOKING_SERVICE_URL:http://localhost:8084}
+    payment-service-url: ${PAYMENT_SERVICE_URL:http://localhost:8085}
+    user-service-url: ${USER_SERVICE_URL:http://localhost:8081}

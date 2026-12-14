@@ -4,10 +4,10 @@
 */
 
 const CFG = {
-    user: 'http://localhost:8081/api',
-    bus: 'http://localhost:8083/api',
-    route: 'http://localhost:8082/api',
-    payment: localStorage.getItem('gobusPaymentApi') || 'http://localhost:8084/api'
+    user: 'http://localhost:8080/api',
+    bus: 'http://localhost:8080/api',
+    route: 'http://localhost:8080/api',
+    payment: localStorage.getItem('gobusPaymentApi') || 'http://localhost:8080/api'
 };
 
 const token = () => localStorage.getItem('gobusToken');

@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | GoBus-AI</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/nav.css">
+
+    <style>
+        .dashboard {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: #1b2e47;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #344b65;
+        }
+
+        .stat-card h3 {
+            color: #ccc;
+            font-size: 16px;
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 30px;
+            color: #00c5e5;
+            margin-top: 15px;
+        }
+
+        .recent {
+            margin-top: 35px;
+            background: #1b2e47;
+            padding: 25px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #40536a;
+            text-align: left;
+        }
+
+        th {
+            background: #0784a5;
+        }
+
+        .error {
+            color: #ff7777;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">Go <span>Bus AI</span></h2>
+        <ul>
+            <li><a class="active" href="admin.html">Dashboard</a></li>
+            <li><a href="buses.html">Buses</a></li>
+            <li><a href="routes.html">Routes</a></li>
+            <li><a href="bookings.html">Bookings</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="profile.html">Profile</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="dashboard">
+
+    <h1>Admin Dashboard</h1>
+    <p>Welcome to GoBus-AI Administration Panel.</p>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>Total Buses</h3>
+            <strong id="totalBuses">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Routes</h3>
+            <strong id="totalRoutes">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Bookings</h3>
+            <strong id="totalBookings">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Payments</h3>
+            <strong id="totalPayments">0</strong>
+        </div>
+
+    </section>
+
+    <section class="recent">
+
+        <h2>Recent Bookings</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Passenger</th>
+                    <th>Bus Number</th>
+                    <th>Travel Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="recentBookings">
+                <tr>
+                    <td colspan="5">Loading bookings...</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p id="dashboardMessage"></p>
+
+    </section>
+
+</main>
+
+<script>
+const BASE_URL = "http://localhost:8080/api";
+
+async function loadDashboard() {
+
+    const message = document.getElementById("dashboardMessage");
+
+    async function getData(endpoint) {
+        const response = await fetch(BASE_URL + endpoint);
+
+        if (!response.ok) {
+            throw new Error(endpoint + " request failed");
+        }
+
+        return response.json();
+    }
+
+    const requests = [
+        { url: "/buses", element: "totalBuses" },
+        { url: "/routes", element: "totalRoutes" },
+        { url: "/bookings", element: "totalBookings" },
+        { url: "/payments", element: "totalPayments" }
+    ];
+
+    for (const item of requests) {
+        try {
+            const data = await getData(item.url);
+            const records = Array.isArray(data) ? data : [];
+            document.getElementById(item.element).textContent = records.length;
+        } catch (error) {
+            document.getElementById(item.element).textContent = "—";
+            console.error(error);
+        }
+    }
+
+    try {
+        const bookings = await getData("/bookings");
+        const records = Array.isArray(bookings) ? bookings : [];
+
+        const recent = records.slice(-5).reverse();
+        const tbody = document.getElementById("recentBookings");
+
+        if (recent.length === 0) {
+            tbody.innerHTML =
+                '<tr><td colspan="5">No bookings available.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = recent.map(booking => `
+            <tr>
+                <td>${booking.id ?? "—"}</td>
+                <td>${booking.passengerName ?? "—"}</td>
+                <td>${booking.busNumber ?? "—"}</td>
+                <td>${booking.travelDate ?? "—"}</td>
+                <td>${booking.status ?? "—"}</td>
+            </tr>
+        `).join("");
+
+    } catch (error) {
+        message.textContent = "Unable to load recent bookings.";
+        message.className = "error";
+    }
+}
+
+loadDashboard();
+</script>
+
+</body>
+</html>

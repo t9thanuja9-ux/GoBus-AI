@@ -1,11 +1,14 @@
+// ==========================================
+// GOBUS-AI PAYMENT MANAGEMENT
+// ==========================================
 
-// GoBus-AI Payment Management
-// Connects to the Spring Boot Payment Service
+// API URLs
+const API_URL = "http://localhost:8080/api/payments";
+const BOOKING_API_URL = "http://localhost:8080/api/bookings";
 
-const API_URL = "http://localhost:8083/api/payments";
-
-// HTML elements
+// HTML Elements
 const paymentForm = document.getElementById("paymentForm");
+
 const bookingIdInput = document.getElementById("bookingId");
 const amountInput = document.getElementById("amount");
 const paymentMethodInput = document.getElementById("paymentMethod");
@@ -17,6 +20,7 @@ const cancelEditBtn = document.getElementById("cancelEditBtn");
 const formMessage = document.getElementById("formMessage");
 
 const paymentTableBody = document.getElementById("paymentTableBody");
+
 const searchPaymentInput = document.getElementById("searchPayment");
 const statusFilter = document.getElementById("statusFilter");
 
@@ -25,22 +29,33 @@ const completedPaymentsElement = document.getElementById("completedPayments");
 const pendingPaymentsElement = document.getElementById("pendingPayments");
 const totalAmountElement = document.getElementById("totalAmount");
 const recordCountElement = document.getElementById("recordCount");
+
 const refreshBtn = document.getElementById("refreshBtn");
 
-// Application state
+// Application State
 let payments = [];
+let bookings = [];
 let editingPaymentId = null;
 
 
-// Display messages
+// ==========================================
+// DISPLAY MESSAGE
+// ==========================================
+
 function showMessage(message, type = "info") {
+
     formMessage.textContent = message;
+
     formMessage.className = `payment-message ${type}`;
 }
 
 
-// Format currency
+// ==========================================
+// FORMAT CURRENCY
+// ==========================================
+
 function formatCurrency(amount) {
+
     return "LKR " + Number(amount || 0).toLocaleString("en-LK", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
@@ -48,20 +63,30 @@ function formatCurrency(amount) {
 }
 
 
-// Safely display text inside HTML
+// ==========================================
+// ESCAPE HTML
+// ==========================================
+
 function escapeHTML(value) {
+
     return String(value ?? "").replace(/[&<>"']/g, character => ({
+
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#039;"
+
     })[character]);
 }
 
 
-// Get payment date
+// ==========================================
+// FORMAT DATE
+// ==========================================
+
 function formatDate(dateValue) {
+
     if (!dateValue) {
         return "—";
     }
@@ -76,8 +101,105 @@ function formatDate(dateValue) {
 }
 
 
-// Load all payments from backend
+// ==========================================
+// LOAD BOOKINGS
+// ==========================================
+
+async function loadBookings() {
+
+    bookingIdInput.innerHTML =
+        `<option value="">Loading bookings...</option>`;
+
+    try {
+
+        const response = await fetch(BOOKING_API_URL);
+
+        if (!response.ok) {
+            throw new Error("Unable to load bookings.");
+        }
+
+        const result = await response.json();
+
+        // Support array or common wrapped responses
+        bookings = Array.isArray(result)
+            ? result
+            : (result.data || result.bookings || []);
+
+        bookingIdInput.innerHTML =
+            `<option value="">Select a Booking</option>`;
+
+        bookings.forEach(booking => {
+
+            const option = document.createElement("option");
+
+            option.value = booking.id;
+
+            const fare = Number(
+                booking.totalFare ?? booking.amount ?? booking.fare ?? 0
+            );
+
+            const reference =
+                booking.bookingReference
+                    ? ` - ${booking.bookingReference}`
+                    : "";
+
+            option.textContent =
+                `Booking #${booking.id}${reference} - ${formatCurrency(fare)}`;
+
+            option.dataset.amount = fare;
+
+            bookingIdInput.appendChild(option);
+
+        });
+
+        if (bookings.length === 0) {
+
+            bookingIdInput.innerHTML =
+                `<option value="">No bookings available</option>`;
+        }
+
+    } catch (error) {
+
+        console.error("Load bookings error:", error);
+
+        bookingIdInput.innerHTML =
+            `<option value="">Unable to load bookings</option>`;
+
+        showMessage(
+            "Could not load bookings. Please check Booking Service.",
+            "error"
+        );
+    }
+}
+
+
+// ==========================================
+// AUTO-FILL AMOUNT
+// ==========================================
+
+bookingIdInput.addEventListener("change", function () {
+
+    const selectedOption = this.options[this.selectedIndex];
+
+    if (selectedOption && selectedOption.dataset.amount) {
+
+        amountInput.value = Number(
+            selectedOption.dataset.amount
+        ).toFixed(2);
+
+    } else {
+
+        amountInput.value = "";
+    }
+});
+
+
+// ==========================================
+// LOAD PAYMENT RECORDS
+// ==========================================
+
 async function loadPayments() {
+
     paymentTableBody.innerHTML = `
         <tr>
             <td colspan="7" class="table-state">
@@ -87,6 +209,7 @@ async function loadPayments() {
     `;
 
     try {
+
         const response = await fetch(API_URL);
 
         if (!response.ok) {
@@ -102,58 +225,87 @@ async function loadPayments() {
         payments = data;
 
         updateSummary();
+
         displayPayments();
 
     } catch (error) {
+
         console.error("Load payments error:", error);
 
         paymentTableBody.innerHTML = `
             <tr>
                 <td colspan="7" class="table-state error-text">
-                    Could not load payments. Check whether Payment Service
-                    is running on port 8083.
+                    Could not load payment records.
+                    Check whether Payment Service is running.
                 </td>
             </tr>
         `;
 
         payments = [];
+
         updateSummary();
     }
 }
 
 
-// Update payment summary cards
+// ==========================================
+// UPDATE DASHBOARD SUMMARY
+// ==========================================
+
 function updateSummary() {
+
     const completedPayments = payments.filter(
-        payment => payment.paymentStatus === "Completed"
+        payment =>
+            String(payment.paymentStatus).toLowerCase() === "completed"
     );
 
     const pendingPayments = payments.filter(
-        payment => payment.paymentStatus === "Pending"
+        payment =>
+            String(payment.paymentStatus).toLowerCase() === "pending"
     );
 
     const totalAmount = payments.reduce(
-        (total, payment) => total + Number(payment.amount || 0),
+        (total, payment) =>
+            total + Number(payment.amount || 0),
         0
     );
 
     totalPaymentsElement.textContent = payments.length;
-    completedPaymentsElement.textContent = completedPayments.length;
-    pendingPaymentsElement.textContent = pendingPayments.length;
-    totalAmountElement.textContent = formatCurrency(totalAmount);
+
+    completedPaymentsElement.textContent =
+        completedPayments.length;
+
+    pendingPaymentsElement.textContent =
+        pendingPayments.length;
+
+    totalAmountElement.textContent =
+        formatCurrency(totalAmount);
+
     recordCountElement.textContent =
-        `${payments.length} ${payments.length === 1 ? "record" : "records"}`;
+        `${payments.length} ${
+            payments.length === 1 ? "record" : "records"
+        }`;
 }
 
 
-// Display payment records
+// ==========================================
+// DISPLAY PAYMENT RECORDS
+// ==========================================
+
 function displayPayments() {
-    const searchValue = searchPaymentInput.value.trim().toLowerCase();
+
+    const searchValue =
+        searchPaymentInput.value.trim().toLowerCase();
+
     const selectedStatus = statusFilter.value;
 
     const filteredPayments = payments.filter(payment => {
-        const paymentId = String(payment.id ?? "").toLowerCase();
-        const bookingId = String(payment.bookingId ?? "").toLowerCase();
+
+        const paymentId =
+            String(payment.id ?? "").toLowerCase();
+
+        const bookingId =
+            String(payment.bookingId ?? "").toLowerCase();
 
         const matchesSearch =
             paymentId.includes(searchValue) ||
@@ -167,6 +319,7 @@ function displayPayments() {
     });
 
     if (filteredPayments.length === 0) {
+
         paymentTableBody.innerHTML = `
             <tr>
                 <td colspan="7" class="table-state">
@@ -174,70 +327,105 @@ function displayPayments() {
                 </td>
             </tr>
         `;
+
         return;
     }
 
-    paymentTableBody.innerHTML = filteredPayments.map(payment => {
-        const status = String(payment.paymentStatus || "");
-        const statusClass = status.toLowerCase();
+    paymentTableBody.innerHTML =
+        filteredPayments.map(payment => {
 
-        return `
-            <tr>
-                <td>${escapeHTML(payment.id)}</td>
-                <td>${escapeHTML(payment.bookingId)}</td>
-                <td>${formatCurrency(payment.amount)}</td>
-                <td>${escapeHTML(payment.paymentMethod)}</td>
-                <td>
-                    <span class="status-badge status-${escapeHTML(statusClass)}">
-                        ${escapeHTML(status)}
-                    </span>
-                </td>
-                <td>${escapeHTML(formatDate(payment.paymentDate))}</td>
-                <td class="action-cell">
-                    <button
-                        type="button"
-                        class="action-btn edit-btn"
-                        data-action="edit"
-                        data-id="${escapeHTML(payment.id)}">
-                        Edit
-                    </button>
+            const status =
+                String(payment.paymentStatus || "");
 
-                    <button
-                        type="button"
-                        class="action-btn delete-btn"
-                        data-action="delete"
-                        data-id="${escapeHTML(payment.id)}">
-                        Delete
-                    </button>
-                </td>
-            </tr>
-        `;
-    }).join("");
+            const statusClass = status.toLowerCase();
+
+            return `
+                <tr>
+
+                    <td>${escapeHTML(payment.id)}</td>
+
+                    <td>${escapeHTML(payment.bookingId)}</td>
+
+                    <td>${formatCurrency(payment.amount)}</td>
+
+                    <td>${escapeHTML(payment.paymentMethod)}</td>
+
+                    <td>
+                        <span class="status-badge status-${escapeHTML(statusClass)}">
+                            ${escapeHTML(status)}
+                        </span>
+                    </td>
+
+                    <td>
+                        ${escapeHTML(formatDate(payment.paymentDate))}
+                    </td>
+
+                    <td class="action-cell">
+
+                        <button
+                            type="button"
+                            class="action-btn edit-btn"
+                            data-action="edit"
+                            data-id="${escapeHTML(payment.id)}">
+                            Edit
+                        </button>
+
+                        <button
+                            type="button"
+                            class="action-btn delete-btn"
+                            data-action="delete"
+                            data-id="${escapeHTML(payment.id)}">
+                            Delete
+                        </button>
+
+                    </td>
+
+                </tr>
+            `;
+
+        }).join("");
 }
 
 
-// Clear form and exit edit mode
+// ==========================================
+// RESET PAYMENT FORM
+// ==========================================
+
 function resetForm() {
+
     paymentForm.reset();
+
     editingPaymentId = null;
 
     formTitle.textContent = "Add New Payment";
+
     submitPaymentBtn.textContent = "Save Payment";
 
     showMessage("");
 }
 
 
-// Add or update payment
+// ==========================================
+// ADD / UPDATE PAYMENT
+// ==========================================
+
 paymentForm.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
     const paymentData = {
+
         bookingId: Number(bookingIdInput.value),
+
         amount: Number(amountInput.value),
+
         paymentMethod: paymentMethodInput.value,
+
         paymentStatus: paymentStatusInput.value
+
     };
+
+    // Validate payment details
 
     if (
         !paymentData.bookingId ||
@@ -247,7 +435,29 @@ paymentForm.addEventListener("submit", async function(event) {
         !paymentData.paymentMethod ||
         !paymentData.paymentStatus
     ) {
-        showMessage("Please enter valid payment details.", "error");
+
+        showMessage(
+            "Please enter valid payment details.",
+            "error"
+        );
+
+        return;
+    }
+
+    // Check whether booking exists
+
+    const bookingExists = bookings.some(
+        booking =>
+            Number(booking.id) === paymentData.bookingId
+    );
+
+    if (!bookingExists) {
+
+        showMessage(
+            "Please select a valid booking.",
+            "error"
+        );
+
         return;
     }
 
@@ -260,81 +470,123 @@ paymentForm.addEventListener("submit", async function(event) {
     const requestMethod = isEditing ? "PUT" : "POST";
 
     submitPaymentBtn.disabled = true;
+
     submitPaymentBtn.textContent = "Saving...";
 
     try {
+
         const response = await fetch(requestURL, {
+
             method: requestMethod,
+
             headers: {
                 "Content-Type": "application/json"
             },
+
             body: JSON.stringify(paymentData)
+
         });
 
         if (!response.ok) {
+
             const errorText = await response.text();
-            throw new Error(errorText || "Payment operation failed.");
+
+            throw new Error(
+                errorText || "Payment operation failed."
+            );
         }
 
         resetForm();
 
         showMessage(
+
             isEditing
                 ? "Payment updated successfully."
                 : "Payment added successfully.",
+
             "success"
+
         );
 
         await loadPayments();
 
     } catch (error) {
+
         console.error("Save payment error:", error);
-        showMessage(error.message || "Unable to save payment.", "error");
+
+        showMessage(
+            error.message || "Unable to save payment.",
+            "error"
+        );
 
     } finally {
+
         submitPaymentBtn.disabled = false;
 
-        if (editingPaymentId !== null) {
-            submitPaymentBtn.textContent = "Update Payment";
-        } else {
-            submitPaymentBtn.textContent = "Save Payment";
-        }
+        submitPaymentBtn.textContent =
+            editingPaymentId !== null
+                ? "Update Payment"
+                : "Save Payment";
     }
 });
 
 
-// Edit payment
+// ==========================================
+// EDIT PAYMENT
+// ==========================================
+
 function editPayment(paymentId) {
+
     const payment = payments.find(
         item => String(item.id) === String(paymentId)
     );
 
     if (!payment) {
-        showMessage("Payment record not found.", "error");
+
+        showMessage(
+            "Payment record not found.",
+            "error"
+        );
+
         return;
     }
 
     editingPaymentId = payment.id;
 
     bookingIdInput.value = payment.bookingId;
+
     amountInput.value = payment.amount;
+
     paymentMethodInput.value = payment.paymentMethod;
+
     paymentStatusInput.value = payment.paymentStatus;
 
-    formTitle.textContent = `Update Payment #${payment.id}`;
+    formTitle.textContent =
+        `Update Payment #${payment.id}`;
+
     submitPaymentBtn.textContent = "Update Payment";
 
-    showMessage(`Editing payment #${payment.id}.`, "info");
+    showMessage(
+        `Editing payment #${payment.id}.`,
+        "info"
+    );
 
     paymentForm.scrollIntoView({
+
         behavior: "smooth",
+
         block: "center"
+
     });
 }
 
 
-// Delete payment
+// ==========================================
+// DELETE PAYMENT
+// ==========================================
+
 async function deletePayment(paymentId) {
+
     const confirmed = window.confirm(
         `Are you sure you want to delete payment #${paymentId}?`
     );
@@ -344,15 +596,23 @@ async function deletePayment(paymentId) {
     }
 
     try {
-        const response = await fetch(`${API_URL}/${paymentId}`, {
-            method: "DELETE"
-        });
+
+        const response = await fetch(
+            `${API_URL}/${paymentId}`,
+            {
+                method: "DELETE"
+            }
+        );
 
         if (!response.ok) {
-            throw new Error("Unable to delete payment.");
+
+            throw new Error(
+                "Unable to delete payment."
+            );
         }
 
         resetForm();
+
         showMessage(
             `Payment #${paymentId} deleted successfully.`,
             "success"
@@ -361,50 +621,106 @@ async function deletePayment(paymentId) {
         await loadPayments();
 
     } catch (error) {
+
         console.error("Delete payment error:", error);
-        showMessage(error.message, "error");
+
+        showMessage(
+            error.message,
+            "error"
+        );
     }
 }
 
 
-// Handle Edit and Delete buttons
+// ==========================================
+// EDIT AND DELETE BUTTONS
+// ==========================================
+
 paymentTableBody.addEventListener("click", function(event) {
-    const button = event.target.closest("button[data-action]");
+
+    const button =
+        event.target.closest("button[data-action]");
 
     if (!button) {
         return;
     }
 
     const paymentId = button.dataset.id;
+
     const action = button.dataset.action;
 
     if (action === "edit") {
+
         editPayment(paymentId);
     }
 
     if (action === "delete") {
+
         deletePayment(paymentId);
     }
 });
 
 
-// Search payments
-searchPaymentInput.addEventListener("input", displayPayments);
+// ==========================================
+// SEARCH PAYMENTS
+// ==========================================
+
+searchPaymentInput.addEventListener(
+    "input",
+    displayPayments
+);
 
 
-// Filter by payment status
-statusFilter.addEventListener("change", displayPayments);
+// ==========================================
+// FILTER PAYMENTS
+// ==========================================
+
+statusFilter.addEventListener(
+    "change",
+    displayPayments
+);
 
 
-// Refresh payment records
-refreshBtn.addEventListener("click", loadPayments);
+// ==========================================
+// REFRESH RECORDS
+// ==========================================
+
+refreshBtn.addEventListener(
+    "click",
+    loadPayments
+);
 
 
-// Cancel editing
+// ==========================================
+// CANCEL EDITING
+// ==========================================
+
 cancelEditBtn.addEventListener("click", function() {
+
     resetForm();
+
 });
 
 
-// Load records when page opens
-document.addEventListener("DOMContentLoaded", loadPayments);
+// ==========================================
+// INITIALIZE PAYMENT MANAGEMENT
+// ==========================================
+
+async function initializePaymentManagement() {
+
+    await loadBookings();
+
+    await loadPayments();
+}
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializePaymentManagement
+    );
+
+} else {
+
+    initializePaymentManagement();
+}

@@ -4,52 +4,143 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Go Bus AI</title>
+    <title>Go Bus AI - Login</title>
+
     <link rel="stylesheet" href="styles/style.css">
-    <link rel="stylesheet" href="styles/nav.css">
     <link rel="stylesheet" href="styles/auth.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: #0b1424;
+        }
+
+        .auth-header {
+            text-align: center;
+            padding: 22px;
+            background: #17263d;
+        }
+
+        .auth-header .logo {
+            color: white;
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .auth-header .logo span {
+            color: #00c8e8;
+        }
+
+        .login-wrapper {
+            max-width: 480px;
+            margin: 55px auto;
+            padding: 30px;
+            background: #17263d;
+            border: 1px solid #30435f;
+            border-radius: 15px;
+        }
+
+        .role-heading {
+            text-align: center;
+            color: #00c8e8;
+            margin-bottom: 25px;
+        }
+
+        .login-wrapper input {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .login-wrapper .btn {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .form-link {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .form-link a,
+        .back-link {
+            color: #00c8e8;
+            text-decoration: none;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 550px) {
+            .login-wrapper {
+                margin: 25px 15px;
+                padding: 22px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <header>
-        <nav class="navbar">
-            <h2 class="logo">Go <span>Bus AI</span></h2>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="buses.html">Buses</a></li>
-                <li><a href="routes.html">Routes</a></li>
-                <li><a href="bookings.html">Bookings</a></li>
-                <li><a href="booking-history.html">Booking History</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a class="active" href="profile.html">Profile</a></li>
-            </ul>
-        </nav>
+    <header class="auth-header">
+        <h2 class="logo">Go <span>Bus AI</span></h2>
     </header>
 
-    <section class="container page-content">
-        <h1 class="section-title">Login</h1>
+    <main class="container page-content">
 
-        <form id="loginForm" class="booking-form" novalidate>
-            <label for="email">Email</label>
-            <input type="email" id="email" placeholder="you@example.com" required>
+        <div class="login-wrapper">
 
-            <label for="password">Password</label>
-            <input type="password" id="password" placeholder="Your password" required>
+            <h1 class="section-title" id="loginTitle">Login</h1>
 
-            <button type="submit" class="btn" id="loginBtn">Login</button>
+            <h3 class="role-heading" id="roleHeading"></h3>
 
-            <p id="loginMessage" class="form-message"></p>
-            <p class="form-link">No account? <a href="register.html">Register here</a></p>
-        </form>
-    </section>
+            <form id="loginForm" class="booking-form" autocomplete="off" novalidate>
 
-    <footer>
-        <p>&copy; 2026 Go Bus AI. All Rights Reserved.</p>
-    </footer>
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="gobus-login-email"
+                    placeholder="Enter your email"
+                    autocomplete="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    required>
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="gobus-login-password"
+                    placeholder="Enter your password"
+                    autocomplete="new-password"
+                    required>
+
+                <button type="submit" class="btn" id="loginBtn">
+                    Login
+                </button>
+
+                <p id="loginMessage" class="form-message"></p>
+
+                <p class="form-link" id="registerLink">
+                    No account?
+                    <a href="register.html">Register here</a>
+                </p>
+
+            </form>
+
+            <a href="role-selection.html" class="back-link">
+                &larr; Back to Role Selection
+            </a>
+
+        </div>
+
+    </main>
 
     <script src="js/user-api.js"></script>
     <script src="js/login.js"></script>
-</body>
 
+</body>
 </html>

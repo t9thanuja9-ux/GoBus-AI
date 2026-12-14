@@ -1,6 +1,6 @@
-const BOOKING_API_URL = "http://localhost:8084/api/bookings";
-const ROUTE_API_URL = "http://localhost:8082/api/routes";
-const BUS_API_URL = "http://localhost:8083/api/buses?status=ACTIVE&available=true";
+const BOOKING_API_URL = "http://localhost:8080/api/bookings";
+const ROUTE_API_URL = "http://localhost:8080/api/routes";
+const BUS_API_URL = "http://localhost:8080/api/buses?status=ACTIVE&available=true";
 
 const bookingForm = document.getElementById("bookingForm");
 const routeSelect = document.getElementById("routeSelect");
@@ -26,8 +26,11 @@ function setMinDate() {
     const yyyy = today.getFullYear();
     const mm = String(today.getMonth() + 1).padStart(2, "0");
     const dd = String(today.getDate()).padStart(2, "0");
+
     const minVal = `${yyyy}-${mm}-${dd}`;
+
     travelDateInput.min = minVal;
+
     if (!travelDateInput.value) {
         travelDateInput.value = minVal;
     }
@@ -40,141 +43,353 @@ function showStatusMessage(text, isError = false) {
 
 function getSelectedRoute() {
     const id = Number(routeSelect.value);
-    return routesCache.find(r => r.id === id) || null;
+
+    return routesCache.find(
+        route => Number(route.id) === id
+    ) || null;
 }
 
 function getSelectedBus() {
     const id = Number(busSelect.value);
-    return busesCache.find(b => b.id === id) || null;
+
+    return busesCache.find(
+        bus => Number(bus.id) === id
+    ) || null;
 }
 
 function recalculateFare() {
     const route = getSelectedRoute();
-    const unitFare = route && route.fare ? Number(route.fare) : 1500;
-    const seatCount = Math.max(Number(seatsInput.value) || 1, 1);
-    const total = unitFare * seatCount;
+
+    const unitFare = route
+        ? Number(route.fare)
+        : 1500;
+
+    const seatCount = Math.max(
+        Number(seatsInput.value) || 1,
+        1
+    );
 
     unitFareInput.value = unitFare.toFixed(2);
-    totalFareInput.value = total.toFixed(2);
+
+    totalFareInput.value =
+        (unitFare * seatCount).toFixed(2);
 }
 
+// Update seat availability
 async function refreshSeatAvailability() {
     const route = getSelectedRoute();
-    const busNumber = busNumberInput.value.trim();
-    const travelDate = travelDateInput.value;
     const selectedBus = getSelectedBus();
 
-    if (!route || !busNumber || !travelDate) {
-        availableSeatsInput.value = selectedBus ? selectedBus.totalCapacity : 45;
+    const busNumber = busNumberInput.value.trim();
+    const travelDate = travelDateInput.value;
+
+    if (!route || !selectedBus || !travelDate) {
+        availableSeatsInput.value =
+            selectedBus ? selectedBus.totalCapacity : 0;
+
         return;
     }
 
     try {
         const params = new URLSearchParams({
             routeId: route.id,
+            busId: selectedBus.id,
             busNumber: busNumber,
             travelDate: travelDate
         });
-        if (selectedBus) {
-            params.append("busId", selectedBus.id);
+
+        const response = await fetch(
+            `${BOOKING_API_URL}/availability?${params.toString()}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not check seat availability.");
         }
 
-        const res = await fetch(`${BOOKING_API_URL}/availability?${params.toString()}`);
-        if (res.ok) {
-            const data = await res.json();
-            availableSeatsInput.value = data.availableSeats;
-            seatsInput.max = Math.min(15, Math.max(data.availableSeats, 1));
-        }
-    } catch (err) {
-        availableSeatsInput.value = selectedBus ? selectedBus.totalCapacity : 45;
+        const data = await response.json();
+
+        availableSeatsInput.value = data.availableSeats;
+
+        seatsInput.max = Math.min(
+            15,
+            Math.max(Number(data.availableSeats), 1)
+        );
+
+    } catch (error) {
+        availableSeatsInput.value =
+            selectedBus.totalCapacity;
+
+        console.error("Seat availability error:", error);
     }
 }
 
-function populateBusDropdown(routeId) {
-    busSelect.innerHTML = `<option value="">-- Select available bus (or type bus number below) --</option>`;
+// Populate buses according to selected route
+function populateBusDropdown(routeId, selectedBusId = null) {
+
+    busSelect.innerHTML =
+        `<option value="">-- Select a bus --</option>`;
 
     const matchingBuses = routeId
-        ? busesCache.filter(b => b.routeId === routeId || b.routeId === null || b.routeId === undefined)
+        ? busesCache.filter(bus =>
+            Number(bus.routeId) === Number(routeId)
+        )
         : busesCache;
 
     matchingBuses.forEach(bus => {
-        const opt = document.createElement("option");
-        opt.value = bus.id;
-        opt.textContent = `${bus.busNumber} (${bus.busType} - ${bus.totalCapacity} seats)`;
-        busSelect.appendChild(opt);
+
+        const option = document.createElement("option");
+
+        option.value = bus.id;
+
+        option.textContent =
+            `${bus.busNumber} (${bus.busType} - ${bus.totalCapacity} seats)`;
+
+        busSelect.appendChild(option);
     });
+
+    if (selectedBusId !== null) {
+        const exists = matchingBuses.some(
+            bus => Number(bus.id) === Number(selectedBusId)
+        );
+
+        if (exists) {
+            busSelect.value = String(selectedBusId);
+        }
+    }
+
+    if (routeId && matchingBuses.length === 0) {
+        showStatusMessage(
+            "No active and available buses assigned to this route.",
+            true
+        );
+    }
 }
 
-async function loadInitialData() {
-    setMinDate();
+// Select a bus and automatically select its route
+function selectBus(bus) {
 
-    try {
-        const routeRes = await fetch(ROUTE_API_URL);
-        if (!routeRes.ok) {
-            throw new Error("Route service returned status " + routeRes.status);
-        }
-        routesCache = await routeRes.json();
-
-        routeSelect.innerHTML = `<option value="">-- Select a route --</option>`;
-        routesCache.forEach(route => {
-            const opt = document.createElement("option");
-            opt.value = route.id;
-            opt.textContent = `${route.routeId}: ${route.startPoint} -> ${route.destination} (LKR ${route.fare})`;
-            routeSelect.appendChild(opt);
-        });
-    } catch (error) {
-        routeSelect.innerHTML = `<option value="">Unable to load routes (check port 8082)</option>`;
-        showStatusMessage("Could not connect to Route Service on port 8082.", true);
-    }
-
-    try {
-        const busRes = await fetch(BUS_API_URL);
-        if (busRes.ok) {
-            busesCache = await busRes.json();
-            populateBusDropdown(null);
-        }
-    } catch (error) {
-        // Bus service may be offline; manual busNumber input remains enabled
-        populateBusDropdown(null);
-    }
-
-    recalculateFare();
-}
-
-routeSelect.addEventListener("change", () => {
-    const route = getSelectedRoute();
-    populateBusDropdown(route ? route.id : null);
-    recalculateFare();
-    refreshSeatAvailability();
-});
-
-busSelect.addEventListener("change", () => {
-    const bus = getSelectedBus();
-    if (bus) {
-        busNumberInput.value = bus.busNumber;
-        availableSeatsInput.value = bus.totalCapacity;
-    }
-    refreshSeatAvailability();
-});
-
-busNumberInput.addEventListener("blur", refreshSeatAvailability);
-travelDateInput.addEventListener("change", refreshSeatAvailability);
-seatsInput.addEventListener("input", recalculateFare);
-
-bookingForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const route = getSelectedRoute();
-    if (!route) {
-        showStatusMessage("Please select a valid route.", true);
+    if (!bus) {
         return;
     }
 
+    const matchingRoute = routesCache.find(
+        route => Number(route.id) === Number(bus.routeId)
+    );
+
+    if (!matchingRoute) {
+        showStatusMessage(
+            "The selected bus has no valid assigned route.",
+            true
+        );
+
+        return;
+    }
+
+    routeSelect.value = String(matchingRoute.id);
+
+    populateBusDropdown(matchingRoute.id, bus.id);
+
+    busNumberInput.value = bus.busNumber;
+
+    availableSeatsInput.value = bus.totalCapacity;
+
+    recalculateFare();
+
+    refreshSeatAvailability();
+
+    showStatusMessage(
+        `Selected ${bus.busNumber}: ${matchingRoute.startPoint} to ${matchingRoute.destination}`
+    );
+}
+
+// Load routes and buses
+async function loadInitialData() {
+
+    setMinDate();
+
+    routeSelect.innerHTML =
+        `<option value="">Loading routes...</option>`;
+
+    busSelect.innerHTML =
+        `<option value="">Loading buses...</option>`;
+
+    try {
+
+        const routeResponse = await fetch(ROUTE_API_URL);
+
+        if (!routeResponse.ok) {
+            throw new Error("Unable to load routes.");
+        }
+
+        routesCache = await routeResponse.json();
+
+        routeSelect.innerHTML =
+            `<option value="">-- Select a route --</option>`;
+
+        routesCache.forEach(route => {
+
+            const option = document.createElement("option");
+
+            option.value = route.id;
+
+            option.textContent =
+                `${route.routeId}: ${route.startPoint} -> ${route.destination} (LKR ${route.fare})`;
+
+            routeSelect.appendChild(option);
+        });
+
+    } catch (error) {
+
+        routeSelect.innerHTML =
+            `<option value="">Unable to load routes</option>`;
+
+        showStatusMessage(
+            "Could not connect to Route Service.",
+            true
+        );
+
+        console.error(error);
+    }
+
+    try {
+
+        const busResponse = await fetch(BUS_API_URL);
+
+        if (!busResponse.ok) {
+            throw new Error("Unable to load buses.");
+        }
+
+        busesCache = await busResponse.json();
+
+        populateBusDropdown(null);
+
+    } catch (error) {
+
+        busesCache = [];
+
+        populateBusDropdown(null);
+
+        showStatusMessage(
+            "Could not connect to Bus Service.",
+            true
+        );
+
+        console.error(error);
+    }
+
+    recalculateFare();
+}
+
+// Route selection
+routeSelect.addEventListener("change", () => {
+
+    const route = getSelectedRoute();
+
+    populateBusDropdown(route ? route.id : null);
+
+    busNumberInput.value = "";
+
+    if (route) {
+        showStatusMessage(
+            `Selected route: ${route.startPoint} to ${route.destination}`
+        );
+    }
+
+    recalculateFare();
+
+    refreshSeatAvailability();
+});
+
+// Bus selection
+busSelect.addEventListener("change", () => {
+
+    const bus = getSelectedBus();
+
+    if (bus) {
+        selectBus(bus);
+    } else {
+        busNumberInput.value = "";
+    }
+});
+
+// Manual bus number entry
+busNumberInput.addEventListener("change", () => {
+
+    const enteredNumber =
+        busNumberInput.value.trim().toUpperCase();
+
+    const matchingBus = busesCache.find(
+        bus => bus.busNumber.toUpperCase() === enteredNumber
+    );
+
+    if (matchingBus) {
+        selectBus(matchingBus);
+    } else {
+        showStatusMessage(
+            "Please select a valid available bus.",
+            true
+        );
+    }
+});
+
+travelDateInput.addEventListener(
+    "change",
+    refreshSeatAvailability
+);
+
+seatsInput.addEventListener(
+    "input",
+    recalculateFare
+);
+
+// Create booking
+bookingForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const route = getSelectedRoute();
     const selectedBus = getSelectedBus();
+
+    if (!route) {
+        showStatusMessage(
+            "Please select a valid route.",
+            true
+        );
+
+        return;
+    }
+
+    if (!selectedBus) {
+        showStatusMessage(
+            "Please select an available bus.",
+            true
+        );
+
+        return;
+    }
+
+    if (Number(selectedBus.routeId) !== Number(route.id)) {
+        showStatusMessage(
+            "Selected bus does not belong to the selected route.",
+            true
+        );
+
+        return;
+    }
+
+    if (Number(seatsInput.value) > Number(availableSeatsInput.value)) {
+        showStatusMessage(
+            "Not enough seats available.",
+            true
+        );
+
+        return;
+    }
+
     const payload = {
         routeId: route.id,
-        busId: selectedBus ? selectedBus.id : null,
-        busNumber: busNumberInput.value.trim(),
+        busId: selectedBus.id,
+        busNumber: selectedBus.busNumber,
         passengerName: document.getElementById("passengerName").value.trim(),
         passengerEmail: document.getElementById("email").value.trim(),
         passengerPhone: document.getElementById("phone").value.trim() || null,
@@ -185,67 +400,102 @@ bookingForm.addEventListener("submit", async (event) => {
     };
 
     confirmBookingBtn.disabled = true;
+
     confirmBookingBtn.textContent = "Booking...";
 
     try {
+
         const response = await fetch(BOOKING_API_URL, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json"
+            },
             body: JSON.stringify(payload)
         });
 
         const data = await response.json();
 
         if (!response.ok) {
-            const detailMsg = data.details
+
+            const detailMessage = data.details
                 ? Object.values(data.details).join(", ")
                 : (data.message || "Booking failed.");
-            throw new Error(detailMsg);
+
+            throw new Error(detailMessage);
         }
 
         lastCreatedBooking = data;
+
         showStatusMessage(
             `Booking Confirmed! Reference: ${data.bookingReference} | Total Fare: LKR ${Number(data.totalFare).toFixed(2)}`
         );
+
         downloadTicketBtn.style.visibility = "visible";
+
         await refreshSeatAvailability();
+
     } catch (error) {
+
         showStatusMessage(error.message, true);
+
     } finally {
+
         confirmBookingBtn.disabled = false;
+
         confirmBookingBtn.textContent = "Confirm Booking";
     }
 });
 
+// Download ticket
 downloadTicketBtn.addEventListener("click", () => {
+
     if (!lastCreatedBooking) {
         return;
     }
-    const b = lastCreatedBooking;
+
+    const booking = lastCreatedBooking;
+
     const ticketText = [
         "==========================================",
         "          GOBUS-AI E-TICKET               ",
         "==========================================",
-        `Booking Reference : ${b.bookingReference}`,
-        `Passenger Name    : ${b.passengerName}`,
-        `Passenger Email   : ${b.passengerEmail}`,
-        `Route             : ${b.routeSummary} (${b.routeCode || ""})`,
-        `Bus Number        : ${b.busNumber}`,
-        `Travel Date       : ${b.travelDate}`,
-        `Departure Time    : ${b.departureTime}`,
-        `Seats Booked      : ${b.seatCount} (${b.seatNumbers})`,
-        `Total Fare        : LKR ${Number(b.totalFare).toFixed(2)}`,
-        `Status            : ${b.status}`,
+        `Booking Reference : ${booking.bookingReference}`,
+        `Passenger Name    : ${booking.passengerName}`,
+        `Passenger Email   : ${booking.passengerEmail}`,
+        `Route             : ${booking.routeSummary} (${booking.routeCode || ""})`,
+        `Bus Number        : ${booking.busNumber}`,
+        `Travel Date       : ${booking.travelDate}`,
+        `Departure Time    : ${booking.departureTime}`,
+        `Seats Booked      : ${booking.seatCount} (${booking.seatNumbers})`,
+        `Total Fare        : LKR ${Number(booking.totalFare).toFixed(2)}`,
+        `Status            : ${booking.status}`,
         "=========================================="
     ].join("\n");
 
-    const blob = new Blob([ticketText], { type: "text/plain;charset=utf-8" });
+    const blob = new Blob(
+        [ticketText],
+        { type: "text/plain;charset=utf-8" }
+    );
+
     const url = URL.createObjectURL(blob);
+
     const link = document.createElement("a");
+
     link.href = url;
-    link.download = `${b.bookingReference}.txt`;
+
+    link.download =
+        `${booking.bookingReference}.txt`;
+
     link.click();
+
     URL.revokeObjectURL(url);
 });
 
-document.addEventListener("DOMContentLoaded", loadInitialData);
+// Start Booking Page
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+        loadInitialData();
+    });
+} else {
+    loadInitialData();
+}

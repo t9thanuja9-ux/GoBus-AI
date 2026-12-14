@@ -1,4 +1,4 @@
-const BOOKING_API_URL = "http://localhost:8084/api/bookings";
+const BOOKING_API_URL = "http://localhost:8080/api/bookings";
 
 const historyTable = document.getElementById("historyTable");
 const emptyHistory = document.getElementById("emptyHistory");
