@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>GoBus-AI | Admin Management</title>
+
+    <link rel="stylesheet" href="theme/style.css">
+    <link rel="stylesheet" href="theme/nav.css">
+    <link rel="stylesheet" href="theme/admin.css">
+    <link rel="stylesheet" href="admin.css">
+
+    <script defer src="admin.js"></script>
+</head>
+
+<body>
+
+    <!-- Admin Login -->
+    <section id="adminLogin" class="login-shell" hidden>
+
+        <form id="adminLoginForm" class="login-card">
+
+            <div class="login-brand">
+                Go <span>Bus AI</span>
+            </div>
+
+            <h1>Admin Sign In</h1>
+
+            <p>
+                Sign in using your registered GoBus-AI administrator account.
+            </p>
+
+            <label for="adminEmail">Email</label>
+
+            <input
+                id="adminEmail"
+                type="email"
+                autocomplete="username"
+                required
+                placeholder="admin@example.com">
+
+            <label for="adminPassword">Password</label>
+
+            <input
+                id="adminPassword"
+                type="password"
+                autocomplete="current-password"
+                required
+                placeholder="Password">
+
+            <button
+                class="btn login-submit"
+                id="adminLoginButton"
+                type="submit">
+                Sign in
+            </button>
+
+            <p
+                id="loginMessage"
+                class="login-message"
+                role="alert">
+            </p>
+
+            <small>
+                Your account is securely authenticated through the existing
+                User Management Service.
+            </small>
+
+        </form>
+
+    </section>
+
+
+    <!-- Navigation -->
+    <header>
+
+        <nav class="navbar">
+
+            <h2 class="logo">
+                Go <span>Bus AI</span>
+            </h2>
+
+            <ul>
+
+                <li>
+                    <a class="active"
+                       href="#dashboard"
+                       data-view="dashboard">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#users" data-view="users">
+                        Users
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#buses" data-view="buses">
+                        Buses
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#routes" data-view="routes">
+                        Routes
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#payments" data-view="payments">
+                        Payments
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#reports" data-view="reports">
+                        Reports
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#profile" data-view="profile">
+                        Profile
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="admin-container">
+
+        <div class="topline">
+
+            <div>
+
+                <h1 id="pageTitle">
+                    Admin Dashboard
+                </h1>
+
+                <p class="admin-subtitle" id="welcome">
+                    Manage GoBus-AI operations.
+                </p>
+
+            </div>
+
+            <div class="top-actions">
+
+                <span id="connectionState" class="state">
+                    Checking services...
+                </span>
+
+                <button class="btn" id="refreshBtn">
+                    Refresh
+                </button>
+
+                <button class="btn danger" id="logoutBtn">
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div id="notice" class="notice" role="status"></div>
+
+
+        <!-- Dashboard -->
+        <section id="dashboardView" class="view">
+
+            <div class="stats-container">
+
+                <article class="stat-card">
+                    <h3>Total Users</h3>
+                    <p id="statUsers">—</p>
+                </article>
+
+                <article class="stat-card">
+                    <h3>Total Buses</h3>
+                    <p id="statBuses">—</p>
+                </article>
+
+                <article class="stat-card">
+                    <h3>Total Routes</h3>
+                    <p id="statRoutes">—</p>
+                </article>
+
+                <article class="stat-card">
+                    <h3>Total Payments</h3>
+                    <p id="statPayments">—</p>
+                </article>
+
+            </div>
+
+
+            <section class="admin-section">
+
+                <div class="admin-heading">
+                    <h2>Service Status</h2>
+                </div>
+
+                <div id="serviceStatus" class="service-grid"></div>
+
+                <p class="hint">
+                    Service status and statistics are updated using live data
+                    from the connected microservices.
+                </p>
+
+            </section>
+
+        </section>
+
+
+        <!-- Users -->
+        <section id="usersView" class="view hidden">
+
+            <section class="admin-section">
+
+                <div class="admin-heading">
+
+                    <h2>User Management</h2>
+
+                    <button class="btn" data-load="users">
+                        Reload users
+                    </button>
+
+                </div>
+
+                <p class="hint">
+                    View and monitor registered user information and
+                    account details.
+                </p>
+
+                <div class="table-container">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="usersRows">
+
+                            <tr>
+                                <td colspan="7">Loading...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- Buses -->
+        <section id="busesView" class="view hidden">
+
+            <section class="admin-section">
+
+                <div class="admin-heading">
+
+                    <h2>Bus Management</h2>
+
+                    <button class="btn" data-load="buses">
+                        Reload buses
+                    </button>
+
+                </div>
+
+                <p class="hint">
+                    View bus information, capacity, availability,
+                    and service status.
+                </p>
+
+                <div class="table-container">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Bus Number</th>
+                                <th>Type</th>
+                                <th>Capacity</th>
+                                <th>Status</th>
+                                <th>Available</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="busesRows">
+
+                            <tr>
+                                <td colspan="6">Loading...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- Routes -->
+        <section id="routesView" class="view hidden">
+
+            <section class="admin-section">
+
+                <div class="admin-heading">
+
+                    <h2>Route Management</h2>
+
+                    <button class="btn" data-load="routes">
+                        Reload routes
+                    </button>
+
+                </div>
+
+                <p class="hint">
+                    View available routes, destinations, distances,
+                    journey durations, and fares.
+                </p>
+
+                <div class="table-container">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Route ID</th>
+                                <th>Start</th>
+                                <th>Destination</th>
+                                <th>Distance</th>
+                                <th>Duration</th>
+                                <th>Fare</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="routesRows">
+
+                            <tr>
+                                <td colspan="7">Loading...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- Payments -->
+        <section id="paymentsView" class="view hidden">
+
+            <section class="admin-section">
+
+                <div class="admin-heading">
+
+                    <h2>Payment Management</h2>
+
+                    <button class="btn" data-load="payments">
+                        Reload payments
+                    </button>
+
+                </div>
+
+                <p class="hint">
+                    View and monitor payment records, transaction amounts,
+                    payment methods, and payment statuses.
+                </p>
+
+                <div class="table-container">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Booking ID</th>
+                                <th>Amount</th>
+                                <th>Method</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="paymentsRows">
+
+                            <tr>
+                                <td colspan="6">Loading...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- Reports -->
+        <section id="reportsView" class="view hidden">
+
+            <section class="admin-section">
+
+                <div class="admin-heading">
+
+                    <h2>Reports and Summary</h2>
+
+                    <button class="btn" id="exportReport">
+                        Export available summary (CSV)
+                    </button>
+
+                </div>
+
+                <p class="hint">
+                    This report provides a summary of available users, buses,
+                    routes, and payment records from the connected services.
+                    Booking information is not included because a booking API
+                    is not available in the current integration.
+                </p>
+
+                <div id="reportSummary" class="report-grid"></div>
+
+            </section>
+
+        </section>
+
+
+        <!-- Profile -->
+        <section id="profileView" class="view hidden">
+
+            <section class="admin-section profile-box">
+
+                <h2>Admin Profile</h2>
+
+                <dl>
+
+                    <dt>Name</dt>
+                    <dd id="profileName">—</dd>
+
+                    <dt>Email</dt>
+                    <dd id="profileEmail">—</dd>
+
+                    <dt>Role</dt>
+                    <dd id="profileRole">—</dd>
+
+                    <dt>User ID</dt>
+                    <dd id="profileId">—</dd>
+
+                </dl>
+
+                <p class="hint">
+                    View your administrator account information and
+                    profile details.
+                </p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        GoBus-AI Admin Management · Member 6 contribution package
+    </footer>
+
+</body>
+
+</html>

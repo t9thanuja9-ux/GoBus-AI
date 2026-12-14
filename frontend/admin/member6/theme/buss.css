@@ -1,0 +1,93 @@
+.admin-container {
+    width: 90%;
+    max-width: 1250px;
+    margin: 45px auto;
+}
+
+.bus-admin-form {
+    margin-top: 25px;
+    margin-left: 45px;
+    margin-right: 45px;
+}
+
+.bus-admin-form label {
+    display: block;
+    color: #dbeafe;
+    margin-bottom: 8px;
+}
+
+h1 {
+    color: #00d4ff;
+    margin-bottom: 10px;
+}
+
+.bus-admin-form input,
+.bus-admin-form select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    background: #101827;
+    color: white;
+    border: 1px solid #40546b;
+    outline: none;
+}
+
+.bus-admin-form input:focus,
+.bus-admin-form select:focus {
+    border-color: #00d4ff;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.cancel-btn,
+.edit-btn,
+.delete-btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+}
+
+.cancel-btn {
+    background: #64748b;
+}
+
+.edit-btn {
+    background: #087b9c;
+    margin-right: 5px;
+}
+
+.delete-btn {
+    background: #e74c3c;
+}
+
+.bus-list-section {
+    margin-top: 35px;
+}
+
+.bus-list-section h2 {
+    margin-bottom: 20px;
+}
+
+#busMessage {
+    margin-top: 15px;
+    color: #00e6a0;
+}
+
+@media(max-width: 650px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
