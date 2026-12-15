@@ -38,6 +38,8 @@ The default local database username is `root`. **Never commit your actual MySQL 
 
 ### Windows PowerShell
 
+**ALL part 1) User Service – port 8081 - 6) API Gateway – port 8080 power shell code use befor use this code same your pc**
+
 ```powershell
 $env:DB_HOST="localhost"
 $env:DB_PORT="3306"
